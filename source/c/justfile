@@ -9,3 +9,6 @@ hi:
   @gcc hi.c -o hi
   @./hi
 
+version:
+  @gcc --version | parse --regex '(?P<v>[\d.]+)' | get v.0
+
