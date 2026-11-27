@@ -10,3 +10,8 @@ hi:
   @ld -pie hi.o -o hi
   @./hi
 
+version:
+  @as --version | \
+    parse --regex '(?P<v>[\d.]+)' | \
+    get v.0
+
