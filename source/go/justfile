@@ -1,5 +1,7 @@
 set shell := ["nu", "-c"]
 
+import "../../just/get-version.just"
+
 default: list
 
 list:
@@ -8,4 +10,7 @@ list:
 hi:
   @go build hi.go
   @./hi
+
+version:
+  @just get-version "go version"
 
