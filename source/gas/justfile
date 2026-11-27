@@ -1,5 +1,7 @@
 set shell := ["nu", "-c"]
 
+import "../../just/get-version.just"
+
 default: list
 
 list:
@@ -11,7 +13,5 @@ hi:
   @./hi
 
 version:
-  @as --version | \
-    parse --regex '(?P<v>[\d.]+)' | \
-    get v.0
+  @just get-version "as --version"
 
