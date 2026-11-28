@@ -12,3 +12,10 @@ hi:
     just hi
   }
 
+version:
+  #!/usr/bin/env nu
+  ls source/*/ | get name | each {|directory|
+    cd $directory
+    just version
+  }
+
