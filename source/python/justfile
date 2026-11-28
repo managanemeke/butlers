@@ -1,5 +1,7 @@
 set shell := ["nu", "-c"]
 
+import "../../just/get-version.just"
+
 default: list
 
 list:
@@ -7,4 +9,7 @@ list:
 
 hi:
   @python hi.py
+
+version:
+  @just get-version "python --version"
 
