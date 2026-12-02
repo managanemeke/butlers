@@ -7,6 +7,7 @@ git clone \
   "${butlers}"
 pushd "${butlers}"
 rm -rf ".git"
+just version
 just hi
 popd
 
