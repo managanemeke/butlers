@@ -7,9 +7,11 @@ list:
 
 hi:
   #!/usr/bin/env nu
-  ls source/*/ | get name | each {|directory|
-    cd $directory
-    just hi
+  collect {
+    ls source/*/ | get name | each {|directory|
+      cd $directory
+      just hi
+    }
   }
 
 version:
