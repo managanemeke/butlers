@@ -7,12 +7,13 @@ list:
 
 hi:
   #!/usr/bin/env nu
-  collect {
+  let butlers = (
     ls source/*/ | get name | each {|directory|
       cd $directory
       just hi
     }
-  }
+  )
+  $butlers
 
 version:
   #!/usr/bin/env nu
