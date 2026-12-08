@@ -10,8 +10,8 @@ hi:
   let butlers = (
     ls source/*/ | get name | each {|directory|
       cd $directory
-      just hi
-    }
+      just hi | parse "{language}: {greeting}"
+    } | flatten
   )
   $butlers
 
