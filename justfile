@@ -17,8 +17,11 @@ hi:
 
 version:
   #!/usr/bin/env nu
-  ls source/*/ | get name | each {|directory|
-    cd $directory
-    just version
-  }
+  let versions = (
+    ls source/*/ | get name | each {|directory|
+      cd $directory
+      just version | parse "{language}: {version}"
+    } | flatten
+  )
+  $versions
 
